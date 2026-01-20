@@ -5,23 +5,39 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+
         menu();
         Board board = new Board();
-        board.PrintBoard(board.board);
+        board.PrintBoard();
 
 
         boolean flag = false;
-        while (true) {
+        while (!flag) {
             if (scanner.hasNextInt()) {
                 int input = scanner.nextInt();
+                if (!board.validate(input)) {
+                    boolean flag2 = false;
+                    scanner.nextLine();
+                    while (!flag2) {
+                        System.out.print("Error wrong input detected\n" +
+                                "Re-enter input: " );
+                        input = scanner.nextInt();
+                        flag2 = board.validate(input);
+                    }
+                }
+
                 board.place(input);
+
             } else {
                 System.out.print("Error wrong input detected\n" +
                         "Re-enter input: " );
                 scanner.next();
-
             }
-            board.PrintBoard(board.board);
+            board.cpuMove();
+            System.out.println("CPUS turn loading...complete!");
+            board.PrintBoard();
+            if (board.verticalWin() || board.horizontalWin()) flag = true;
+
         }
 
 
