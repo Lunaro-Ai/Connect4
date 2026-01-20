@@ -124,7 +124,6 @@ public class Board {
 
         public boolean horizontalWin() {
             int human = 0;
-            int cpu = 0;
             boolean winSearch = false;
 
             for (int row = board.length-1; row >= 0 ; row--) {
