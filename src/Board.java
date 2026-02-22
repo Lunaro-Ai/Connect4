@@ -65,7 +65,7 @@ public class Board {
 
     public void cpuMove() {
         Random random = new Random();
-        int rand = random.nextInt(7)+1;
+        int rand = random.nextInt(7) + 1;
 
         boolean place = false;
         int row = 5;
@@ -107,7 +107,6 @@ public class Board {
                 row--;
             }
             if (sreachWin) {
-                System.out.println("You win!");
                 win = true;
                 break;
             } else {
@@ -118,35 +117,273 @@ public class Board {
     }
 
 
+    public boolean horizontalWin() {
+        int human = 0;
+        boolean winSearch = false;
 
+        for (int row = board.length - 1; row >= 0; row--) {
 
+            for (int col = 0; col < board[row].length; col++) {
 
+                while (col != 7 && board[row][col] == Chips.RED) {
+                    human++;
+                    col++;
 
-        public boolean horizontalWin() {
-            int human = 0;
-            boolean winSearch = false;
-
-            for (int row = board.length-1; row >= 0 ; row--) {
-
-                for (int col = 0; col < board[row].length; col++) {
-
-                    while (col != 7 && board[row][col] == Chips.RED) {
-                       human++;
-                       col++;
-
-                    }
-                    if (human >= 4) {
-                        winSearch = true;
-                    } else {
-                        human = 0;
-                    }
-                    
                 }
-                if (winSearch) {
-                    System.out.println("You win!");
+                if (human >= 4) {
+                    winSearch = true;
+                } else {
+                    human = 0;
+                }
+
+            }
+        }
+        return winSearch;
+    }
+
+
+    public boolean diagonalLeftWin() {
+       return diagonalWinRow0() || diagonalWinRow1() || diagonalWinRow2()
+               || diagonalWinRow3() || diagonalWinRow4() || diagonalWinRow5();
+    }
+
+    public boolean diagonalRightWin() {
+        return diagonalWinRight0() || diagonalWinRight1() || diagonalWinRight2()
+                || diagonalWinRight3() || diagonalWinRight4() || diagonalWinRight5();
+    }
+
+    public boolean diagonalWinRow0() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 0;
+        int row = 3;
+                while (col <= 3 && row >= 0) {
+                    human++;
+                    if (board[row][col] == Chips.RED) {
+
+                        if (human >= 4) {
+                            winSearch = true;
+                            break;
+                        }
+                    } else human=0;
+                    col++;
+                    row--;
+        }
+        return winSearch;
+    }
+
+    public boolean diagonalWinRow1() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 0;
+        int row = 4;
+                while (col <= 4 && row >= 0) {
+                    human++;
+                    if (board[row][col] == Chips.RED) {
+
+                        if (human >= 4) {
+                            winSearch = true;
+                            break;
+                        }
+                    } else human = 0;
+                    col++;
+                    row--;
+        }
+        return winSearch;
+    }
+
+    public boolean diagonalWinRow2() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 0;
+        int row = 5;
+
+
+        while (col <= 5 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+
+                if (human >= 4) {
+                    winSearch = true;
                     break;
                 }
-            }
-            return winSearch;
+            } else human = 0;
+            col++;
+            row--;
         }
+        return winSearch;
     }
+
+
+    public boolean diagonalWinRow3() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 1;
+        int row = 5;
+
+
+        while (col <= 6 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col++;
+            row--;
+        }
+        return winSearch;
+    }
+    public boolean diagonalWinRow4() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 2;
+        int row = 5;
+        while (col <= 6 && row >= 1) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col++;
+            row--;
+        }
+        return winSearch;
+    }
+
+    public boolean diagonalWinRow5() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 3;
+        int row = 5;
+        while (col <= 6 && row >= 2) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col++;
+            row--;
+        }
+        return winSearch;
+    }
+    public boolean diagonalWinRight0() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 3;
+        int row = 5;
+        while (col >= 0 && row >= 2) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+    public boolean diagonalWinRight1() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 4;
+        int row = 5;
+        while (col >= 0 && row >= 2) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+    public boolean diagonalWinRight2() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 5;
+        int row = 5;
+        while (col >= 0 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+
+    public boolean diagonalWinRight3() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 6;
+        int row = 5;
+        while (col >= 0 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+
+
+    public boolean diagonalWinRight4() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 6;
+        int row = 4;
+        while (col >= 0 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+    public boolean diagonalWinRight5() {
+        int human = 0;
+        boolean winSearch = false;
+        int col = 6;
+        int row = 3;
+        while (col >= 0 && row >= 0) {
+            human++;
+            if (board[row][col] == Chips.RED) {
+                if (human >= 4) {
+                    winSearch = true;
+                    break;
+                }
+            } else human = 0;
+            col--;
+            row--;
+        }
+        return winSearch;
+    }
+
+
+
+}
