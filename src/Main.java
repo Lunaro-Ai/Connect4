@@ -36,8 +36,14 @@ public class Main {
             board.cpuMove();
             System.out.println("CPUS turn loading...complete!");
             board.PrintBoard();
-            if (board.diagonalRightWin() || board.verticalWin() || board.horizontalWin()) {
-                System.out.println("You Win");
+            if (board.verticalWin() || board.horizontalWin()||
+                    board.diagonalLeftWin() || board.diagonalRightWin()) {
+                System.out.println("Human Wins!");
+                flag = true;
+            }
+
+            if (board.verticalWinCPU() || board.horizontalWinCPU() || board.diagonalRightWinCPU() || board.diagonalLeftWinCPU()) {
+                System.out.println("CPU Wins!");
                 flag = true;
             }
         }
